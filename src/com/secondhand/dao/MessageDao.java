@@ -43,9 +43,10 @@ public class MessageDao {
      * 查询某个商品的全部留言，带出留言人昵称和头像
      */
     public List<Message> findByGoodsId(int goodsId) {
-        String sql = "SELECT m.*, u.nickname AS nickname, u.avatar AS avatar "
+        String sql = "SELECT m.*, u.nickname AS nickname, u.avatar AS avatar, g.title AS goods_title "
                 + "FROM t_message m "
                 + "LEFT JOIN t_user u ON m.user_id = u.id "
+                + "LEFT JOIN t_goods g ON m.goods_id = g.id "
                 + "WHERE m.goods_id = ? "
                 + "ORDER BY m.create_time ASC";
         List<Message> list = new ArrayList<Message>();
